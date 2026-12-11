@@ -482,47 +482,18 @@ var CONFIG = {
     if (pass.length < 3) { err.textContent = "A senha precisa de pelo menos 3 letras."; $("f-pass").focus(); return; }
     if (!lindo) { err.textContent = "Pergunta eliminatória, hein! Responde aí 😏"; return; }
 
-    var fields = {};
-    fields[CONFIG.ENTRY_NAME] = name;
-    fields[CONFIG.ENTRY_LINDO] = lindo;
-    fields[CONFIG.ENTRY_PHONE] = $("f-phone").value;
-    fields[CONFIG.ENTRY_PASS] = pass;
+    var body = new URLSearchParams();
+    body.append(CONFIG.ENTRY_NAME, name);
+    body.append(CONFIG.ENTRY_LINDO, lindo);
+    body.append(CONFIG.ENTRY_PHONE, $("f-phone").value);
+    body.append(CONFIG.ENTRY_PASS, pass);
 
     var btn = $("f-submit"); btn.disabled = true; btn.textContent = "Enviando…";
-    if (!navigator.onLine) {
-      err.textContent = "Parece que você tá sem internet. Conecta e tenta de novo.";
-      btn.disabled = false; btn.textContent = "🎁 Entrar no amigo secreto";
-      return;
-    }
-    submitToGoogle(fields, function () {
-      remember(name); showDone(name);
-      btn.disabled = false; btn.textContent = "🎁 Entrar no amigo secreto";
-    });
+    fetch("https://docs.google.com/forms/d/e/" + CONFIG.FORM_ID + "/formResponse", { method: "POST", mode: "no-cors", body: body })
+      .then(function () { remember(name); showDone(name); },
+            function () { err.textContent = "Não consegui enviar. Confere a internet e tenta de novo."; })
+      .then(function () { btn.disabled = false; btn.textContent = "🎁 Entrar no amigo secreto"; });
   });
-
-  // Envia como um <form> de verdade para um iframe escondido: funciona até em
-  // navegador interno do WhatsApp/Instagram e com bloqueadores que barram fetch.
-  function submitToGoogle(fields, done) {
-    var id = "gf-" + Date.now(), finished = false;
-    var iframe = document.createElement("iframe");
-    iframe.name = id; iframe.style.display = "none"; iframe.setAttribute("aria-hidden", "true");
-    document.body.appendChild(iframe);
-    var form = document.createElement("form");
-    form.method = "POST"; form.target = id; form.style.display = "none";
-    form.action = "https://docs.google.com/forms/d/e/" + CONFIG.FORM_ID + "/formResponse";
-    Object.keys(fields).forEach(function (k) {
-      var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = fields[k]; form.appendChild(i);
-    });
-    document.body.appendChild(form);
-    function finish() {
-      if (finished) return; finished = true;
-      setTimeout(function () { form.remove(); iframe.remove(); }, 1000);
-      done();
-    }
-    iframe.addEventListener("load", finish);
-    setTimeout(finish, 4000); // se o load não disparar, segue mesmo assim
-    form.submit();
-  }
 
   /* =================== Funções do organizador =================== */
   function initAdmin() {
