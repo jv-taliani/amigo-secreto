@@ -34,11 +34,59 @@
   #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .wrap { position: relative; z-index: 1; width: 100%; max-width: 520px; }
 
-  .lights { display: flex; justify-content: center; gap: 18px; margin: 0 0 18px; }
-  .lights span { width: 10px; height: 14px; border-radius: 50% 50% 45% 45%; background: var(--gold); box-shadow: 0 0 12px 2px var(--gold); animation: blink 2.4s infinite; }
-  .lights span:nth-child(3n+1) { background: var(--red); box-shadow: 0 0 12px 2px var(--red); animation-delay: .4s; }
-  .lights span:nth-child(3n+2) { background: #5bd39a; box-shadow: 0 0 12px 2px #5bd39a; animation-delay: .8s; }
+  /* ---------- Varal de pisca-pisca ---------- */
+  .garland { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 2; pointer-events: none; }
+  .garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .bulb { position: absolute; width: 11px; height: 17px; margin-left: -5.5px; border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
+    background: var(--c); box-shadow: 0 0 10px 2px var(--c), 0 0 22px 4px color-mix(in srgb, var(--c) 45%, transparent);
+    transform-origin: 50% -4px; transform: rotate(var(--r, 0deg)); animation: blink 2.6s ease-in-out infinite; animation-delay: var(--d); }
+  .bulb::before { content: ""; position: absolute; top: -5px; left: 2px; width: 7px; height: 6px; border-radius: 2px; background: #2c3b33; }
   @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .spacer { height: 46px; }
+
+  /* ---------- Let it snow ---------- */
+  #snow-btn {
+    position: fixed; z-index: 5; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+    background: rgba(255,250,241,.95); color: var(--ink); border-radius: 999px; padding: 12px 18px; font-size: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(227,176,75,.5);
+  }
+  #snow-btn .flake { display: inline-block; transition: transform .6s; }
+  body.party #snow-btn { background: #fff; animation: btnglow 1.2s linear infinite; }
+  body.party #snow-btn .flake { animation: spin 3s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes btnglow {
+    0% { box-shadow: 0 0 0 3px #ff3b3b, 0 0 24px #ff3b3b; } 25% { box-shadow: 0 0 0 3px #ffd23b, 0 0 24px #ffd23b; }
+    50% { box-shadow: 0 0 0 3px #3bff8a, 0 0 24px #3bff8a; } 75% { box-shadow: 0 0 0 3px #3bb8ff, 0 0 24px #3bb8ff; } 100% { box-shadow: 0 0 0 3px #ff3b3b, 0 0 24px #ff3b3b; }
+  }
+  body.party .bulb { animation: party 0.9s steps(1) infinite; animation-delay: var(--d2); }
+  @keyframes party {
+    0% { background: #ff3b3b; box-shadow: 0 0 14px 4px #ff3b3b, 0 0 34px 8px rgba(255,59,59,.5); }
+    25% { background: #ffd23b; box-shadow: 0 0 14px 4px #ffd23b, 0 0 34px 8px rgba(255,210,59,.5); }
+    50% { background: #3bff8a; box-shadow: 0 0 14px 4px #3bff8a, 0 0 34px 8px rgba(59,255,138,.5); }
+    75% { background: #3bb8ff; box-shadow: 0 0 14px 4px #3bb8ff, 0 0 34px 8px rgba(59,184,255,.5); }
+  }
+  #glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s; mix-blend-mode: screen;
+    background: radial-gradient(60% 40% at 15% 0%, #ff3b3b, transparent 70%), radial-gradient(60% 40% at 85% 0%, #3bff8a, transparent 70%); }
+  body.party #glow { opacity: .28; animation: hue 3s linear infinite; }
+  @keyframes hue { to { filter: hue-rotate(360deg); } }
+  body.party .card { animation: cardglow 3.6s linear infinite; }
+  @keyframes cardglow {
+    0%,100% { box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 2px rgba(255,59,59,.55), 0 0 40px rgba(255,59,59,.35); }
+    33% { box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 2px rgba(59,255,138,.55), 0 0 40px rgba(59,255,138,.35); }
+    66% { box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 2px rgba(255,210,59,.6), 0 0 40px rgba(255,210,59,.35); }
+  }
+  body.party header h1 em { animation: titlehue 1.8s steps(1) infinite; }
+  @keyframes titlehue { 0% { color: #ff5a4f; } 25% { color: #ffd23b; } 50% { color: #5bffa0; } 75% { color: #6cc8ff; } }
+
+  /* ---------- Toques extras ---------- */
+  header h1 em { background: linear-gradient(100deg, #e3b04b 20%, #fff1c9 45%, #e3b04b 70%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s ease-in-out infinite; }
+  body.party header h1 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+  @keyframes shimmer { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  .ornaments { display: flex; justify-content: center; gap: 10px; margin-top: 14px; font-size: 20px; opacity: .9; }
+  .ornaments span { display: inline-block; animation: bob 3s ease-in-out infinite; }
+  .ornaments span:nth-child(2) { animation-delay: .3s; } .ornaments span:nth-child(3) { animation-delay: .6s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
   header { text-align: center; color: #fff; margin-bottom: 22px; }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(227,176,75,.45); border-radius: 999px; padding: 5px 12px; }
@@ -111,13 +159,17 @@
 
   .hidden { display: none !important; }
   footer { text-align: center; color: rgba(255,255,255,.45); font-size: 12px; margin-top: 10px; }
-  @media (prefers-reduced-motion: reduce) { .lights span, .big-emoji { animation: none; } }
+  footer { padding-bottom: 70px; }
+  @media (prefers-reduced-motion: reduce) { .bulb, .big-emoji, .ornaments span, header h1 em { animation: none; } }
 </style>
 </head>
 <body>
+<div id="glow" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<button id="snow-btn" type="button" aria-pressed="false"><span class="flake">❄️</span> <span id="snow-label">Let it snow</span></button>
 <div class="wrap">
-  <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="spacer"></div>
 
   <!-- ================= INSCRIÇÃO ================= -->
   <section id="signup" class="hidden">
@@ -125,6 +177,7 @@
       <span class="tag">Natal da Família · 2026</span>
       <h1>Amigo<br><em>Secreto</em> 🎄</h1>
       <p>Coloca seu nome aí. Quando todo mundo entrar, o sorteio sai e você recebe um link secreto no WhatsApp.</p>
+      <div class="ornaments" aria-hidden="true"><span>🔔</span><span>☃️</span><span>🎁</span></div>
     </header>
 
     <div class="card gift" id="signup-form-card">
@@ -142,7 +195,7 @@
           <input type="password" id="f-pass" autocomplete="off" placeholder="Ex.: nome do seu pet" maxlength="40">
           <button type="button" class="toggle-pw" data-for="f-pass">Mostrar</button>
         </div>
-        <p class="field-hint">Ela vai ser pedida pra ver quem você tirou. Não usa senha de banco nem de email: o organizador consegue ver.</p>
+        <p class="field-hint">Ela vai ser pedida pra ver quem você tirou.</p>
 
         <span class="label">O João é lindo? <small>(pergunta eliminatória)</small></span>
         <div class="choices" role="radiogroup">
@@ -251,24 +304,68 @@ var CONFIG = {
 (function () {
   "use strict";
 
-  /* ---------- Neve ---------- */
+  /* ---------- Varal de pisca-pisca ---------- */
+  (function garland() {
+    var g = document.getElementById("garland"), colors = ["#ff4d42", "#ffc93b", "#45d68b", "#4fb3ff"];
+    function build() {
+      var W = innerWidth, gap = W < 500 ? 30 : 38, n = Math.ceil(W / gap) + 1, sag = 14, top = 10;
+      var pts = [], html = "";
+      for (var i = 0; i < n; i++) {
+        var x = i * gap, t = (x % (gap * 6)) / (gap * 6);
+        var y = top + Math.sin(t * Math.PI) * sag;
+        pts.push([x, y]);
+        var c = colors[i % colors.length], r = (Math.cos(t * Math.PI) * 14).toFixed(1);
+        html += '<span class="bulb" style="left:' + x + 'px;top:' + (y + 3) + 'px;--c:' + c + ';--r:' + r + 'deg;--d:' + (i % 4 * .55) + 's;--d2:-' + (i % 4 * .225) + 's"></span>';
+      }
+      var d = "M" + pts.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
+      g.innerHTML = '<svg aria-hidden="true"><path d="' + d + '" fill="none" stroke="#24342c" stroke-width="2" stroke-linejoin="round"/></svg>' + html;
+    }
+    build(); addEventListener("resize", build);
+  })();
+
+  /* ---------- Neve (leve sempre; nevasca no "Let it snow") ---------- */
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var party = false;
   (function snow() {
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var c = document.getElementById("snow"), ctx = c.getContext("2d"), flakes = [], w, h, dpr;
     function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px"; }
     resize(); addEventListener("resize", resize);
-    var n = Math.min(70, Math.round(innerWidth / 8));
-    for (var i = 0; i < n; i++) flakes.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .8, s: Math.random() * .4 + .2, d: Math.random() * 6.28 });
-    (function tick() {
-      ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(255,255,255,.75)";
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i]; f.y += f.s / 400; f.d += .01; f.x += Math.sin(f.d) / 2500;
-        if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
-        ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r * dpr, 0, 6.28); ctx.fill();
+    function flake(big, fromTop) {
+      return { x: Math.random(), y: fromTop ? -Math.random() * .3 : Math.random(), r: big ? Math.random() * 3 + 1.5 : Math.random() * 2 + .8,
+        s: big ? Math.random() * .9 + .5 : Math.random() * .4 + .2, d: Math.random() * 6.28, glyph: big && Math.random() < .18, big: big };
+    }
+    var base = Math.min(70, Math.round(innerWidth / 8));
+    for (var i = 0; i < base; i++) flakes.push(flake(false, false));
+    window.__setBlizzard = function (on) {
+      if (on) { for (var i = 0; i < base * 4; i++) flakes.push(flake(true, true)); }
+      else { flakes.forEach(function (f) { if (f.big) f.dying = true; }); }
+    };
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = flakes.length - 1; i >= 0; i--) {
+        var f = flakes[i];
+        f.y += f.s / 400; f.d += .012; f.x += Math.sin(f.d) / (f.big ? 1400 : 2500);
+        if (f.y > 1.03) { if (f.dying) { flakes.splice(i, 1); continue; } f.y = -.03; f.x = Math.random(); }
+        if (f.glyph) {
+          ctx.font = (f.r * 6 * dpr) + "px serif"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillText("❄", f.x * w, f.y * h);
+        } else {
+          ctx.fillStyle = "rgba(255,255,255," + (f.big ? .9 : .7) + ")";
+          ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r * dpr, 0, 6.28); ctx.fill();
+        }
       }
       requestAnimationFrame(tick);
-    })();
+    }
+    if (!reduced) tick();
   })();
+
+  document.getElementById("snow-btn").addEventListener("click", function () {
+    party = !party;
+    document.body.classList.toggle("party", party);
+    this.setAttribute("aria-pressed", party);
+    document.getElementById("snow-label").textContent = party ? "Chega de neve" : "Let it snow";
+    if (window.__setBlizzard) window.__setBlizzard(party);
+    if (party && navigator.vibrate) navigator.vibrate(30);
+  });
 
   /* ---------- Helpers ---------- */
   function $(id) { return document.getElementById(id); }
