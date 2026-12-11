@@ -340,6 +340,8 @@ var CONFIG = {
       if (on) { for (var i = 0; i < base * 4; i++) flakes.push(flake(true, true)); }
       else { flakes.forEach(function (f) { if (f.big) f.dying = true; }); }
     };
+    var running = false;
+    window.__ensureSnow = function () { if (!running) { running = true; tick(); } };
     function tick() {
       ctx.clearRect(0, 0, w, h);
       for (var i = flakes.length - 1; i >= 0; i--) {
@@ -355,7 +357,7 @@ var CONFIG = {
       }
       requestAnimationFrame(tick);
     }
-    if (!reduced) tick();
+    if (!reduced) window.__ensureSnow();
   })();
 
   /* ---------- Música: Jingle Bells (domínio público) sintetizado com Web Audio ---------- */
@@ -440,6 +442,7 @@ var CONFIG = {
     this.setAttribute("aria-pressed", party);
     document.getElementById("snow-label").textContent = party ? "Chega de neve" : "Let it snow";
     if (window.__setBlizzard) window.__setBlizzard(party);
+    if (party && window.__ensureSnow) window.__ensureSnow(); // botão vale mesmo com "remover animações" ligado
     if (party) music.start(); else music.stop();
     if (party && navigator.vibrate) navigator.vibrate(30);
   });
