@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amigo Secreto da Família 🎄</title>
+<title>Amigo Secreto 2026 🎄</title>
 <meta name="description" content="Se inscreva no amigo secreto da família!">
-<meta property="og:title" content="Amigo Secreto da Família 🎄">
+<meta property="og:title" content="Amigo Secreto 2026 🎄">
 <meta property="og:description" content="Coloca seu nome aí que o sorteio já vem!">
 <meta name="theme-color" content="#0f2a1f">
 <meta name="robots" content="noindex">
@@ -15,133 +15,103 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f2a1f;
-    --bg2: #143a2b;
-    --card: #fffaf1;
-    --ink: #1b1a17;
-    --muted: #6d665a;
-    --red: #c0322a;
-    --red-dark: #9a241e;
-    --green: #1d6a46;
-    --gold: #e3b04b;
-    --line: #ece2d0;
+    --bg: #0f2a1f; --bg2: #143a2b; --card: #fffaf1; --ink: #1b1a17; --muted: #6d665a;
+    --red: #c0322a; --red-dark: #9a241e; --green: #1d6a46; --gold: #e3b04b; --line: #ece2d0;
     --serif: "Fraunces", Georgia, serif;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; }
   body {
-    min-height: 100vh; min-height: 100dvh;
-    font-family: var(--sans); color: var(--ink);
+    min-height: 100vh; min-height: 100dvh; font-family: var(--sans); color: var(--ink);
     background:
       radial-gradient(1200px 600px at 50% -10%, rgba(227,176,75,.22), transparent 60%),
       radial-gradient(800px 500px at 100% 110%, rgba(192,50,42,.28), transparent 60%),
       linear-gradient(180deg, var(--bg2), var(--bg));
     display: flex; justify-content: center;
-    padding: max(28px, env(safe-area-inset-top)) 18px 40px;
-    overflow-x: hidden;
+    padding: max(28px, env(safe-area-inset-top)) 18px 40px; overflow-x: hidden;
   }
   #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .wrap { position: relative; z-index: 1; width: 100%; max-width: 520px; }
 
-  /* Garland */
   .lights { display: flex; justify-content: center; gap: 18px; margin: 0 0 18px; }
-  .lights span {
-    width: 10px; height: 14px; border-radius: 50% 50% 45% 45%;
-    background: var(--gold); box-shadow: 0 0 12px 2px var(--gold);
-    animation: blink 2.4s infinite;
-  }
+  .lights span { width: 10px; height: 14px; border-radius: 50% 50% 45% 45%; background: var(--gold); box-shadow: 0 0 12px 2px var(--gold); animation: blink 2.4s infinite; }
   .lights span:nth-child(3n+1) { background: var(--red); box-shadow: 0 0 12px 2px var(--red); animation-delay: .4s; }
   .lights span:nth-child(3n+2) { background: #5bd39a; box-shadow: 0 0 12px 2px #5bd39a; animation-delay: .8s; }
   @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 
   header { text-align: center; color: #fff; margin-bottom: 22px; }
-  .tag {
-    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--gold); border: 1px solid rgba(227,176,75,.45); border-radius: 999px; padding: 5px 12px;
-  }
-  header h1 {
-    font-family: var(--serif); font-weight: 800; font-size: clamp(34px, 9vw, 46px);
-    line-height: 1.02; margin: 14px 0 10px; letter-spacing: -.01em;
-  }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(227,176,75,.45); border-radius: 999px; padding: 5px 12px; }
+  header h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(34px, 9vw, 46px); line-height: 1.02; margin: 14px 0 10px; letter-spacing: -.01em; }
   header h1 em { font-style: normal; color: var(--gold); }
   header p { margin: 0 auto; max-width: 360px; color: rgba(255,255,255,.75); font-size: 16px; line-height: 1.5; }
 
-  .card {
-    position: relative; background: var(--card); border-radius: 22px; padding: 26px 22px;
-    box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 2px 0 rgba(255,255,255,.6) inset;
-    margin-bottom: 16px; overflow: hidden;
-  }
-  /* Ribbon */
-  .card.gift::before, .card.gift::after { content: ""; position: absolute; background: var(--red); opacity: .9; }
+  .card { position: relative; background: var(--card); border-radius: 22px; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.4); margin-bottom: 16px; overflow: hidden; }
   .card.gift { padding-top: 34px; }
-  .card.gift::before { top: 0; left: 0; right: 0; height: 10px; }
+  .card.gift::before, .card.gift::after { content: ""; position: absolute; }
+  .card.gift::before { top: 0; left: 0; right: 0; height: 10px; background: var(--red); }
   .card.gift::after { top: 0; right: 26px; width: 30px; height: 30px; border-radius: 0 0 50% 50%; background: radial-gradient(circle at 50% 30%, #e0473e, var(--red-dark)); }
   .card h2 { font-family: var(--serif); font-size: 22px; margin: 0 0 6px; }
   .hint { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.5; }
+  .field-hint { color: var(--muted); font-size: 13px; margin: 6px 2px 0; line-height: 1.4; }
 
-  label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
-  label small { font-weight: 500; color: var(--muted); }
-  input[type=text], textarea {
+  label, .label { display: block; font-weight: 600; font-size: 14px; margin: 18px 0 6px; }
+  label small, .label small { font-weight: 500; color: var(--muted); }
+  input[type=text], input[type=tel], input[type=password], textarea {
     width: 100%; font: inherit; font-size: 17px; color: var(--ink);
-    border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 14px; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: #fff;
     transition: border-color .2s, box-shadow .2s;
   }
-  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(227,176,75,.2); }
-  textarea { min-height: 170px; resize: vertical; font-size: 15px; }
-  textarea.small { min-height: 80px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(227,176,75,.2); }
+  textarea { min-height: 170px; resize: vertical; font-size: 14px; font-family: ui-monospace, Menlo, monospace; }
+  textarea.small { min-height: 80px; font-family: var(--sans); }
+  .pw { position: relative; }
+  .pw input { padding-right: 70px; }
+  .pw button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; color: var(--muted); font-size: 13px; padding: 8px 10px; }
 
-  button, .btn {
-    font: inherit; font-weight: 700; border: 0; border-radius: 14px; cursor: pointer;
-    padding: 15px 18px; font-size: 16px; text-decoration: none;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    transition: transform .08s, background .2s;
-  }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices label { margin: 0; text-align: center; padding: 14px 10px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; font-size: 15px; transition: all .15s; }
+  .choices input:checked + label { border-color: var(--red); background: #fdecea; color: var(--red-dark); }
+  .choices input:focus-visible + label { box-shadow: 0 0 0 4px rgba(227,176,75,.3); }
+
+  button, .btn { font: inherit; font-weight: 700; border: 0; border-radius: 14px; cursor: pointer; padding: 15px 18px; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .08s, background .2s; }
   button:active, .btn:active { transform: scale(.98); }
   button:disabled { opacity: .6; cursor: wait; }
-  .primary { width: 100%; background: var(--red); color: #fff; margin-top: 20px; box-shadow: 0 8px 20px rgba(192,50,42,.35); }
+  .primary { width: 100%; background: var(--red); color: #fff; margin-top: 22px; box-shadow: 0 8px 20px rgba(192,50,42,.35); }
   .primary:hover { background: var(--red-dark); }
   .secondary { width: 100%; background: #efe5d2; color: var(--ink); margin-top: 10px; }
   .ghost { background: transparent; color: var(--muted); padding: 10px; font-size: 14px; font-weight: 600; width: 100%; margin-top: 6px; }
   .error { color: var(--red); font-size: 14px; margin-top: 12px; font-weight: 600; }
   .count { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
-  /* Success */
   .center { text-align: center; }
   .big-emoji { font-size: 66px; display: inline-block; margin: 4px 0 8px; animation: wobble 2.6s ease-in-out infinite; }
   @keyframes wobble { 0%,100% { transform: rotate(0); } 8% { transform: rotate(-9deg); } 16% { transform: rotate(9deg); } 24% { transform: rotate(0); } }
   .pop { animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
   @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
 
-  /* Admin list */
   details { margin-top: 14px; }
   summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--green); }
   .list { list-style: none; padding: 0; margin: 0; }
   .list li { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
   .list li:first-child { border-top: 0; }
-  .list .name { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .list .name.sent { color: var(--muted); text-decoration: line-through; }
+  .list .who { flex: 1; min-width: 0; }
+  .list .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .list .phone { font-size: 12px; color: var(--muted); }
+  .list li.sent .name { color: var(--muted); text-decoration: line-through; }
   .wa { background: #25d366; color: #fff; padding: 9px 12px; font-size: 14px; border-radius: 10px; }
   .copy { background: #efe5d2; color: var(--ink); padding: 9px 12px; font-size: 14px; border-radius: 10px; }
   .warn { background: #fff2d2; border: 1px solid #f0d58f; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
 
-  /* Reveal */
   .reveal-label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); font-weight: 700; margin-top: 10px; }
-  .target {
-    font-family: var(--serif); font-size: clamp(34px, 10vw, 44px); font-weight: 800; margin: 6px 0 4px;
-    line-height: 1.08; word-break: break-word; filter: blur(16px); transition: filter .6s ease; user-select: none;
-  }
-  .target.shown { filter: none; user-select: text; }
-  .wish { margin-top: 14px; background: #f5edde; border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.45; text-align: left; }
-  .wish b { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .target { font-family: var(--serif); font-size: clamp(34px, 10vw, 44px); font-weight: 800; margin: 6px 0 4px; line-height: 1.08; word-break: break-word; }
 
   .hidden { display: none !important; }
   footer { text-align: center; color: rgba(255,255,255,.45); font-size: 12px; margin-top: 10px; }
-  footer a { color: inherit; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .lights span, .big-emoji { animation: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .lights span, .big-emoji { animation: none; } }
 </style>
 </head>
 <body>
@@ -152,21 +122,32 @@
   <!-- ================= INSCRIÇÃO ================= -->
   <section id="signup" class="hidden">
     <header>
-      <span class="tag">Natal da Família</span>
+      <span class="tag">Natal da Família · 2026</span>
       <h1>Amigo<br><em>Secreto</em> 🎄</h1>
-      <p>Coloca seu nome aí. Quando todo mundo entrar, o sorteio sai e você recebe quem tirou pelo WhatsApp.</p>
+      <p>Coloca seu nome aí. Quando todo mundo entrar, o sorteio sai e você recebe um link secreto no WhatsApp.</p>
     </header>
 
     <div class="card gift" id="signup-form-card">
       <h2>Quero participar!</h2>
-      <p class="hint">Leva 10 segundos.</p>
+      <p class="hint">Leva 20 segundos.</p>
       <form id="signup-form" novalidate>
         <label for="f-name">Seu nome</label>
-        <input type="text" id="f-name" autocomplete="name" placeholder="Ex.: Tia Cida" maxlength="60" required>
+        <input type="text" id="f-name" autocomplete="name" placeholder="Ex.: Tia Cida" maxlength="60">
 
-        <div id="f-wish-wrap">
-          <label for="f-wish">O que você gostaria de ganhar? <small>(opcional)</small></label>
-          <input type="text" id="f-wish" placeholder="Ex.: livro, perfume, chocolate…" maxlength="140">
+        <label for="f-phone">WhatsApp</label>
+        <input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" maxlength="16">
+
+        <label for="f-pass">Crie uma senha fácil</label>
+        <div class="pw">
+          <input type="password" id="f-pass" autocomplete="off" placeholder="Ex.: nome do seu pet" maxlength="40">
+          <button type="button" class="toggle-pw" data-for="f-pass">Mostrar</button>
+        </div>
+        <p class="field-hint">Ela vai ser pedida pra ver quem você tirou. Não usa senha de banco nem de email: o organizador consegue ver.</p>
+
+        <span class="label">O João é lindo? <small>(pergunta eliminatória)</small></span>
+        <div class="choices" role="radiogroup">
+          <input type="radio" name="lindo" id="l-sim" value="Sim"><label for="l-sim">Sim</label>
+          <input type="radio" name="lindo" id="l-evid" value="Evidentemente"><label for="l-evid">Evidentemente</label>
         </div>
 
         <button type="submit" class="primary" id="f-submit">🎁 Entrar no amigo secreto</button>
@@ -177,14 +158,8 @@
     <div class="card center hidden pop" id="signup-done">
       <div class="big-emoji">🎉</div>
       <h2>Tá dentro, <span id="done-name"></span>!</h2>
-      <p class="hint">Quando o sorteio sair, você recebe um link secreto no WhatsApp com quem você tirou. Até lá, bico calado 🤫</p>
+      <p class="hint">Quando o sorteio sair, você recebe um link no WhatsApp. É só abrir e digitar sua senha. Guarda ela aí, hein! 🤫</p>
       <button class="secondary" id="signup-another">Inscrever outra pessoa</button>
-    </div>
-
-    <div class="card center hidden" id="signup-closed">
-      <div class="big-emoji">⏳</div>
-      <h2>Inscrições ainda não abertas</h2>
-      <p class="hint">Volta daqui a pouquinho!</p>
     </div>
   </section>
 
@@ -193,14 +168,14 @@
     <header>
       <span class="tag">Painel do organizador</span>
       <h1>Hora do<br><em>sorteio</em> 🎲</h1>
-      <p>Confere a lista, sorteia e manda o link de cada um.</p>
+      <p>Cola os inscritos, sorteia e manda o link de cada um.</p>
     </header>
 
     <div class="card" id="step-names">
-      <h2>1. Participantes</h2>
-      <p class="hint" id="names-hint">Um por linha. Pode copiar as colunas de nome (e do presente, se tiver) da planilha de respostas e colar aqui.</p>
+      <h2>1. Inscritos</h2>
+      <p class="hint">Abre a planilha de respostas, seleciona tudo (Ctrl+A), copia e cola aqui, com o cabeçalho junto.</p>
       <button class="secondary hidden" id="load-sheet" style="margin:0 0 12px">⬇ Puxar inscritos da planilha</button>
-      <textarea id="names" placeholder="Maria&#9;Livro de receitas&#10;João&#10;Tio Carlos&#9;Cerveja artesanal"></textarea>
+      <textarea id="names" placeholder="Carimbo de data/hora	Nome	O João é lindo?	Telefone	Senha&#10;11/12/2026 12:00:00	Maria	Evidentemente	11912345678	pipoca"></textarea>
       <div class="count" id="count">0 participantes</div>
 
       <details>
@@ -215,7 +190,7 @@
 
     <div class="card hidden" id="step-links">
       <h2>2. Manda o link de cada um</h2>
-      <div class="warn"><b>Não abre os links</b>, senão você descobre quem tirou quem. Cada link mostra só o resultado daquela pessoa. Se fechar esta página antes de mandar tudo, é só sortear de novo.</div>
+      <div class="warn">Cada link só abre com a senha da pessoa. Se você fechar esta página antes de mandar tudo, é só sortear de novo, mas aí os links antigos deixam de valer.</div>
       <ul class="list" id="links"></ul>
       <button class="ghost" id="redo">↺ Sortear de novo</button>
     </div>
@@ -224,17 +199,30 @@
   <!-- ================= RESULTADO ================= -->
   <section id="result" class="hidden">
     <header>
-      <span class="tag">Amigo Secreto da Família</span>
+      <span class="tag">Amigo Secreto 2026</span>
       <h1>Oi, <em id="r-name"></em>!</h1>
-      <p>Seu amigo secreto já foi sorteado. Confere se não tem ninguém olhando 👀</p>
+      <p>O sorteio saiu. Confere se não tem ninguém olhando 👀</p>
     </header>
-    <div class="card gift center">
+
+    <div class="card gift center" id="r-lock">
+      <div class="big-emoji">🔒</div>
+      <h2>Digita sua senha</h2>
+      <p class="hint">A que você criou na inscrição.</p>
+      <form id="r-form" novalidate>
+        <div class="pw">
+          <input type="password" id="r-pass" autocomplete="off" placeholder="Sua senha">
+          <button type="button" class="toggle-pw" data-for="r-pass">Mostrar</button>
+        </div>
+        <button type="submit" class="primary" id="r-submit">Revelar meu amigo secreto</button>
+        <div class="error" id="r-err"></div>
+      </form>
+    </div>
+
+    <div class="card gift center hidden pop" id="r-open">
       <div class="big-emoji">🎁</div>
       <div class="reveal-label">Você tirou</div>
-      <div class="target" id="r-target">••••••••</div>
-      <div class="wish hidden" id="r-wish"><b>Dica de presente</b><span id="r-wish-text"></span></div>
-      <button class="primary" id="r-show">Revelar meu amigo secreto</button>
-      <p class="hint hidden" id="r-note" style="margin-top:16px">Shhh… não conta pra ninguém 🤫</p>
+      <div class="target" id="r-target"></div>
+      <p class="hint" style="margin-top:16px">Shhh… não conta pra ninguém 🤫</p>
     </div>
   </section>
 
@@ -250,17 +238,13 @@
 </div>
 
 <script>
-/* =====================================================================
-   CONFIGURAÇÃO — preencha com os dados do seu Google Forms
-   Pegue em: Forms → ⋮ → "Gerar link pré-preenchido" → preencha → "Gerar link".
-   O link fica tipo:
-   https://docs.google.com/forms/d/e/<FORM_ID>/viewform?usp=pp_url&entry.111=teste&entry.222=teste
-   ===================================================================== */
 var CONFIG = {
-  FORM_ID: "",            // o trecho entre /d/e/ e /viewform
-  ENTRY_NAME: "",         // ex.: "entry.1234567890" (pergunta do nome)
-  ENTRY_WISH: "",         // ex.: "entry.9876543210" (pergunta do presente) — deixe "" se não tiver
-  SHEET_CSV_URL: ""       // opcional: planilha publicada como CSV (Arquivo → Compartilhar → Publicar na Web)
+  FORM_ID: "1FAIpQLSeTcnwQ50rONRS4Y7uhRirvUAD3LUOuxd9tXtZJKzeZNZtDtw",
+  ENTRY_NAME: "entry.1813111519",
+  ENTRY_LINDO: "entry.1604169091",
+  ENTRY_PHONE: "entry.1757958664",
+  ENTRY_PASS: "entry.94650159",
+  SHEET_CSV_URL: ""   // opcional: planilha publicada como CSV (Arquivo → Compartilhar → Publicar na Web)
 };
 </script>
 <script>
@@ -271,26 +255,19 @@ var CONFIG = {
   (function snow() {
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var c = document.getElementById("snow"), ctx = c.getContext("2d"), flakes = [], w, h, dpr;
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
-      c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
-    }
+    function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px"; }
     resize(); addEventListener("resize", resize);
     var n = Math.min(70, Math.round(innerWidth / 8));
     for (var i = 0; i < n; i++) flakes.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .8, s: Math.random() * .4 + .2, d: Math.random() * 6.28 });
-    function tick() {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255,255,255,.75)";
+    (function tick() {
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(255,255,255,.75)";
       for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.s / 400; f.d += .01; f.x += Math.sin(f.d) / 2500;
+        var f = flakes[i]; f.y += f.s / 400; f.d += .01; f.x += Math.sin(f.d) / 2500;
         if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
         ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r * dpr, 0, 6.28); ctx.fill();
       }
       requestAnimationFrame(tick);
-    }
-    tick();
+    })();
   })();
 
   /* ---------- Helpers ---------- */
@@ -299,132 +276,195 @@ var CONFIG = {
   function hide(id) { $(id).classList.add("hidden"); }
   function norm(s) { return String(s || "").trim().replace(/\s+/g, " "); }
   function key(s) { return norm(s).toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function shake(el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
 
-  /* ---------- Codificação dos links (só ofusca, não é criptografia) ---------- */
-  var KEY = "natal-familia-taliani";
+  document.querySelectorAll(".toggle-pw").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var inp = $(b.getAttribute("data-for"));
+      var showing = inp.type === "text";
+      inp.type = showing ? "password" : "text";
+      b.textContent = showing ? "Mostrar" : "Esconder";
+    });
+  });
+
+  /* ---------- Bytes / base64url ---------- */
   var te = new TextEncoder(), td = new TextDecoder();
-  function xor(b) { var k = te.encode(KEY), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b[i] ^ k[i % k.length]; return o; }
   function toB64(b) { var s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function fromB64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var b = atob(s), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
-  function encode(o) { return toB64(xor(te.encode(JSON.stringify(o)))); }
-  function decode(s) { try { var o = JSON.parse(td.decode(xor(fromB64(s)))); return o && typeof o.d === "string" && typeof o.t === "string" ? o : null; } catch (e) { return null; } }
+
+  /* ---------- Criptografia: AES-GCM com chave derivada da senha (PBKDF2) ---------- */
+  // Senha comparada sem maiúsculas, acentos nem espaços nas pontas — família agradece.
+  function normPass(p) { return key(p); }
+  function deriveKey(pass, salt) {
+    return crypto.subtle.importKey("raw", te.encode(normPass(pass)), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 150000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function seal(name, target, pass) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    return deriveKey(pass, salt).then(function (k) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, te.encode(target));
+    }).then(function (ct) {
+      var c = new Uint8Array(ct), all = new Uint8Array(28 + c.length);
+      all.set(salt, 0); all.set(iv, 16); all.set(c, 28);
+      return toB64(te.encode(name)) + "." + toB64(all);
+    });
+  }
+  function parseLink(h) {
+    var i = h.indexOf("."); if (i < 1) return null;
+    try {
+      var name = td.decode(fromB64(h.slice(0, i))), blob = fromB64(h.slice(i + 1));
+      if (blob.length < 29 || !name) return null;
+      return { name: name, blob: blob };
+    } catch (e) { return null; }
+  }
+  function open(blob, pass) {
+    return deriveKey(pass, blob.slice(0, 16)).then(function (k) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: blob.slice(16, 28) }, k, blob.slice(28));
+    }).then(function (pt) { return td.decode(pt); });
+  }
 
   var hash = location.hash.slice(1);
   addEventListener("hashchange", function () { location.reload(); });
 
   /* =================== RESULTADO =================== */
   if (hash && hash !== "admin") {
-    var data = decode(hash);
-    if (!data) { show("invalid"); return; }
+    var link = parseLink(hash);
+    if (!link) { show("invalid"); return; }
     document.title = "Seu amigo secreto 🎁";
-    $("r-name").textContent = data.d;
+    $("r-name").textContent = link.name;
     show("result");
-    $("r-show").addEventListener("click", function () {
-      $("r-target").textContent = data.t;
-      $("r-target").classList.add("shown");
-      if (data.h) { $("r-wish-text").textContent = data.h; show("r-wish"); }
-      hide("r-show"); show("r-note");
+    $("r-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var pass = $("r-pass").value, btn = $("r-submit");
+      $("r-err").textContent = "";
+      if (!norm(pass)) { $("r-err").textContent = "Digita a senha 🙂"; return; }
+      btn.disabled = true; btn.textContent = "Abrindo…";
+      open(link.blob, pass).then(function (target) {
+        $("r-target").textContent = target;
+        hide("r-lock"); show("r-open");
+      }, function () {
+        $("r-err").textContent = "Senha errada. Tenta de novo (maiúscula e acento não importam).";
+        shake($("r-lock"));
+      }).then(function () { btn.disabled = false; btn.textContent = "Revelar meu amigo secreto"; });
     });
     return;
   }
 
   /* =================== ORGANIZADOR =================== */
-  if (hash === "admin") {
-    document.title = "Sorteio — Amigo Secreto";
-    show("admin");
-    initAdmin();
-    return;
-  }
+  if (hash === "admin") { document.title = "Sorteio — Amigo Secreto"; show("admin"); initAdmin(); return; }
 
   /* =================== INSCRIÇÃO =================== */
   show("signup");
-  if (!CONFIG.FORM_ID || !CONFIG.ENTRY_NAME) {
-    hide("signup-form-card"); show("signup-closed");
-    return;
-  }
-  if (!CONFIG.ENTRY_WISH) hide("f-wish-wrap");
-
-  var STORE = "amigo-secreto-inscrito";
+  var STORE = "amigo-secreto-2026-inscrito";
   function remembered() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
   function remember(n) { try { localStorage.setItem(STORE, n); } catch (e) {} }
+  function showDone(name) { $("done-name").textContent = name; hide("signup-form-card"); show("signup-done"); }
+  var prev = remembered(); if (prev) showDone(prev);
 
-  function showDone(name) {
-    $("done-name").textContent = name;
-    hide("signup-form-card"); show("signup-done");
-  }
-  var prev = remembered();
-  if (prev) showDone(prev);
+  // Máscara de telefone
+  $("f-phone").addEventListener("input", function (e) {
+    var d = e.target.value.replace(/\D/g, "").slice(0, 11), out = d;
+    if (d.length > 2) out = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 7) out = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    e.target.value = out;
+  });
 
   $("signup-another").addEventListener("click", function () {
-    $("f-name").value = ""; $("f-wish").value = ""; $("f-err").textContent = "";
-    hide("signup-done"); show("signup-form-card");
-    $("f-name").focus();
+    $("signup-form").reset(); $("f-err").textContent = "";
+    hide("signup-done"); show("signup-form-card"); $("f-name").focus();
   });
 
   $("signup-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var name = norm($("f-name").value), wish = norm($("f-wish").value);
-    $("f-err").textContent = "";
-    if (name.length < 2) { $("f-err").textContent = "Coloca seu nome aí 🙂"; $("f-name").focus(); return; }
+    var name = norm($("f-name").value), phone = $("f-phone").value.replace(/\D/g, ""), pass = norm($("f-pass").value);
+    var lindo = (document.querySelector('input[name="lindo"]:checked') || {}).value;
+    var err = $("f-err"); err.textContent = "";
+    if (name.length < 2) { err.textContent = "Coloca seu nome aí 🙂"; $("f-name").focus(); return; }
+    if (phone.length < 10) { err.textContent = "Confere o WhatsApp, com DDD."; $("f-phone").focus(); return; }
+    if (pass.length < 3) { err.textContent = "A senha precisa de pelo menos 3 letras."; $("f-pass").focus(); return; }
+    if (!lindo) { err.textContent = "Pergunta eliminatória, hein! Responde aí 😏"; return; }
 
     var body = new URLSearchParams();
     body.append(CONFIG.ENTRY_NAME, name);
-    if (CONFIG.ENTRY_WISH && wish) body.append(CONFIG.ENTRY_WISH, wish);
+    body.append(CONFIG.ENTRY_LINDO, lindo);
+    body.append(CONFIG.ENTRY_PHONE, $("f-phone").value);
+    body.append(CONFIG.ENTRY_PASS, pass);
 
-    var btn = $("f-submit");
-    btn.disabled = true; btn.textContent = "Enviando…";
-
-    fetch("https://docs.google.com/forms/d/e/" + CONFIG.FORM_ID + "/formResponse", {
-      method: "POST", mode: "no-cors", body: body
-    }).then(function () {
-      remember(name);
-      showDone(name);
-    }).catch(function () {
-      $("f-err").textContent = "Não consegui enviar. Confere a internet e tenta de novo.";
-    }).then(function () {
-      btn.disabled = false; btn.textContent = "🎁 Entrar no amigo secreto";
-    });
+    var btn = $("f-submit"); btn.disabled = true; btn.textContent = "Enviando…";
+    fetch("https://docs.google.com/forms/d/e/" + CONFIG.FORM_ID + "/formResponse", { method: "POST", mode: "no-cors", body: body })
+      .then(function () { remember(name); showDone(name); },
+            function () { err.textContent = "Não consegui enviar. Confere a internet e tenta de novo."; })
+      .then(function () { btn.disabled = false; btn.textContent = "🎁 Entrar no amigo secreto"; });
   });
 
   /* =================== Funções do organizador =================== */
   function initAdmin() {
-    function parseRows() {
-      var seen = {}, list = [];
-      $("names").value.split(/\r?\n/).forEach(function (line) {
-        var cols = line.split("\t");
-        var n = norm(cols[0]);
-        if (!n) return;
-        var k = key(n);
-        if (seen[k]) return;
-        seen[k] = true;
-        list.push({ name: n, wish: norm(cols.slice(1).join(" ")) });
+    // Lê linhas (TSV colado ou CSV) e acha as colunas pelo cabeçalho.
+    function toRecords(table) {
+      table = table.filter(function (r) { return r.some(function (c) { return norm(c); }); });
+      if (!table.length) return [];
+      var head = table[0].map(key), iName = -1, iPhone = -1, iPass = -1;
+      head.forEach(function (h, i) {
+        if (iName < 0 && h.indexOf("nome") > -1) iName = i;
+        if (iPhone < 0 && (h.indexOf("telefone") > -1 || h.indexOf("whats") > -1)) iPhone = i;
+        if (iPass < 0 && h.indexOf("senha") > -1) iPass = i;
       });
-      return list;
+      var rows = table;
+      if (iName > -1 && iPass > -1) rows = table.slice(1);
+      else {
+        // Sem cabeçalho: assume a ordem da planilha (Carimbo, Nome, Lindo, Telefone, Senha)
+        var off = /\d{1,2}\/\d{1,2}\/\d{2,4}/.test(table[0][0] || "") ? 1 : 0;
+        iName = off; iPhone = off + 2; iPass = off + 3;
+      }
+      // Se a pessoa se inscreveu duas vezes, vale a última
+      var byKey = {}, order = [];
+      rows.forEach(function (r) {
+        var n = norm(r[iName]); if (!n) return;
+        var k = key(n);
+        if (!byKey[k]) order.push(k);
+        byKey[k] = { name: n, phone: String(r[iPhone] || "").replace(/\D/g, ""), pass: norm(r[iPass]) };
+      });
+      return order.map(function (k) { return byKey[k]; });
     }
-    function parseBlocks(rows) {
-      var known = {}; rows.forEach(function (r) { known[key(r.name)] = true; });
+    function parseTSV(text) { return text.split(/\r?\n/).map(function (l) { return l.split("\t"); }); }
+    function parseCSV(text) {
+      var rows = [], row = [], cur = "", q = false;
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ",") { row.push(cur); cur = ""; }
+        else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+        else cur += ch;
+      }
+      if (cur || row.length) { row.push(cur); rows.push(row); }
+      return rows;
+    }
+    function currentRecords() { return toRecords(parseTSV($("names").value)); }
+
+    function parseBlocks(recs) {
+      var known = {}; recs.forEach(function (r) { known[key(r.name)] = true; });
       var blocks = {}, unknown = [];
       $("blocks").value.split(/\r?\n/).forEach(function (line) {
         var p = line.split(/[,;]/).map(norm).filter(Boolean);
         if (p.length < 2) return;
         var a = key(p[0]), b = key(p[1]);
-        if (!known[a]) unknown.push(p[0]);
-        if (!known[b]) unknown.push(p[1]);
+        if (!known[a]) unknown.push(p[0]); if (!known[b]) unknown.push(p[1]);
         blocks[a + "|" + b] = blocks[b + "|" + a] = true;
       });
       return { blocks: blocks, unknown: unknown };
     }
     function rand(n) { var r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % n; }
     function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rand(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-
-    // Roda única: cada um tira o próximo. Sem tirar a si mesmo e sem "par fechado".
-    function draw(rows, blocks) {
+    // Roda única: cada um tira o próximo. Ninguém tira a si mesmo nem existe "par fechado".
+    function draw(recs, blocks) {
       for (var t = 0; t < 5000; t++) {
-        var order = shuffle(rows), ok = true, pairs = [];
+        var order = shuffle(recs), ok = true, pairs = [];
         for (var i = 0; i < order.length; i++) {
           var g = order[i], r = order[(i + 1) % order.length];
           if (blocks[key(g.name) + "|" + key(r.name)]) { ok = false; break; }
-          pairs.push({ d: g.name, t: r.name, h: r.wish });
+          pairs.push({ giver: g, target: r.name });
         }
         if (ok) return pairs;
       }
@@ -432,80 +472,68 @@ var CONFIG = {
     }
 
     function updateCount() {
-      var n = parseRows().length;
+      var n = currentRecords().length;
       $("count").textContent = n + (n === 1 ? " participante" : " participantes");
     }
     $("names").addEventListener("input", updateCount);
 
-    // Puxar da planilha publicada (CSV)
-    function parseCSV(text) {
-      var rows = [], row = [], cur = "", q = false;
-      for (var i = 0; i < text.length; i++) {
-        var ch = text[i];
-        if (q) {
-          if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; }
-          else if (ch === '"') q = false;
-          else cur += ch;
-        } else if (ch === '"') q = true;
-        else if (ch === ",") { row.push(cur); cur = ""; }
-        else if (ch === "\n" || ch === "\r") {
-          if (ch === "\r" && text[i + 1] === "\n") i++;
-          row.push(cur); rows.push(row); row = []; cur = "";
-        } else cur += ch;
-      }
-      if (cur || row.length) { row.push(cur); rows.push(row); }
-      return rows;
-    }
     if (CONFIG.SHEET_CSV_URL) {
       show("load-sheet");
       $("load-sheet").addEventListener("click", function () {
-        var btn = $("load-sheet"); btn.disabled = true; btn.textContent = "Puxando…";
-        $("err").textContent = "";
+        var btn = $("load-sheet"); btn.disabled = true; btn.textContent = "Puxando…"; $("err").textContent = "";
         fetch(CONFIG.SHEET_CSV_URL + (CONFIG.SHEET_CSV_URL.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now())
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-          .then(function (txt) {
-            // Colunas do Forms: Carimbo de data/hora, Nome, Presente
-            var rows = parseCSV(txt).slice(1).filter(function (r) { return norm(r[1]); });
-            $("names").value = rows.map(function (r) { return norm(r[1]) + (norm(r[2]) ? "\t" + norm(r[2]) : ""); }).join("\n");
-            updateCount();
-          })
-          .catch(function () { $("err").textContent = "Não consegui ler a planilha. Copia e cola as colunas aqui mesmo."; })
+          .then(function (txt) { $("names").value = parseCSV(txt).map(function (r) { return r.join("\t"); }).join("\n"); updateCount(); })
+          .catch(function () { $("err").textContent = "Não consegui ler a planilha. Copia e cola aqui mesmo."; })
           .then(function () { btn.disabled = false; btn.textContent = "⬇ Puxar inscritos da planilha"; });
       });
     }
 
+    function waNumber(d) { if (!d) return ""; if (d.length <= 11) d = "55" + d; return d; }
+    function fmtPhone(d) { return d.length === 11 ? "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7) : d; }
+
     $("draw").addEventListener("click", function () {
-      $("err").textContent = "";
-      var rows = parseRows();
-      if (rows.length < 3) { $("err").textContent = "Precisa de pelo menos 3 participantes."; return; }
-      var pb = parseBlocks(rows);
-      if (pb.unknown.length) { $("err").textContent = "Esses nomes das restrições não tão na lista: " + pb.unknown.join(", "); return; }
-      var pairs = draw(rows, pb.blocks);
-      if (!pairs) { $("err").textContent = "Não deu pra sortear com essas restrições. Tira alguma e tenta de novo."; return; }
+      var err = $("err"); err.textContent = "";
+      var recs = currentRecords();
+      if (recs.length < 3) { err.textContent = "Precisa de pelo menos 3 participantes. Colou com o cabeçalho?"; return; }
+      var noPass = recs.filter(function (r) { return !r.pass; }).map(function (r) { return r.name; });
+      if (noPass.length) { err.textContent = "Sem senha: " + noPass.join(", ") + ". Confere se colou a coluna de senha."; return; }
+      var pb = parseBlocks(recs);
+      if (pb.unknown.length) { err.textContent = "Esses nomes das restrições não tão na lista: " + pb.unknown.join(", "); return; }
+      var pairs = draw(recs, pb.blocks);
+      if (!pairs) { err.textContent = "Não deu pra sortear com essas restrições. Tira alguma e tenta de novo."; return; }
 
-      pairs.sort(function (a, b) { return a.d.localeCompare(b.d, "pt-BR"); });
+      var btn = $("draw"); btn.disabled = true; btn.textContent = "Sorteando…";
       var base = location.origin + location.pathname;
-      var ul = $("links"); ul.innerHTML = "";
-      pairs.forEach(function (p) {
-        var payload = { d: p.d, t: p.t }; if (p.h) payload.h = p.h;
-        var url = base + "#" + encode(payload);
-        var msg = "Oi, " + p.d + "! 🎄 Saiu o sorteio do amigo secreto da família. Seu link (não mostra pra ninguém!): " + url;
-
-        var li = document.createElement("li");
-        var nm = document.createElement("span"); nm.className = "name"; nm.textContent = p.d;
-        var wa = document.createElement("a"); wa.className = "btn wa"; wa.target = "_blank"; wa.rel = "noopener";
-        wa.href = "https://wa.me/?text=" + encodeURIComponent(msg); wa.textContent = "WhatsApp";
-        wa.addEventListener("click", function () { nm.classList.add("sent"); });
-        var cp = document.createElement("button"); cp.className = "copy"; cp.textContent = "Copiar";
-        cp.addEventListener("click", function () {
-          navigator.clipboard.writeText(msg).then(function () {
-            cp.textContent = "Copiado ✓"; nm.classList.add("sent");
-            setTimeout(function () { cp.textContent = "Copiar"; }, 1500);
-          }, function () { prompt("Copie a mensagem:", msg); });
+      Promise.all(pairs.map(function (p) {
+        return seal(p.giver.name, p.target, p.giver.pass).then(function (h) { return { giver: p.giver, url: base + "#" + h }; });
+      })).then(function (items) {
+        items.sort(function (a, b) { return a.giver.name.localeCompare(b.giver.name, "pt-BR"); });
+        var ul = $("links"); ul.innerHTML = "";
+        items.forEach(function (it) {
+          var g = it.giver;
+          var msg = "Oi, " + g.name + "! 🎄 Saiu o sorteio do amigo secreto da família. Abre o link e digita a senha que você criou na inscrição: " + it.url;
+          var li = document.createElement("li");
+          var who = document.createElement("span"); who.className = "who";
+          var nm = document.createElement("span"); nm.className = "name"; nm.textContent = g.name;
+          var ph = document.createElement("span"); ph.className = "phone"; ph.textContent = g.phone ? fmtPhone(g.phone) : "sem telefone";
+          who.appendChild(nm); who.appendChild(ph);
+          var wa = document.createElement("a"); wa.className = "btn wa"; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "WhatsApp";
+          wa.href = "https://wa.me/" + waNumber(g.phone) + "?text=" + encodeURIComponent(msg);
+          wa.addEventListener("click", function () { li.classList.add("sent"); });
+          var cp = document.createElement("button"); cp.className = "copy"; cp.textContent = "Copiar";
+          cp.addEventListener("click", function () {
+            navigator.clipboard.writeText(msg).then(function () {
+              cp.textContent = "Copiado ✓"; li.classList.add("sent");
+              setTimeout(function () { cp.textContent = "Copiar"; }, 1500);
+            }, function () { prompt("Copie a mensagem:", msg); });
+          });
+          li.appendChild(who); li.appendChild(wa); li.appendChild(cp); ul.appendChild(li);
         });
-        li.appendChild(nm); li.appendChild(wa); li.appendChild(cp); ul.appendChild(li);
-      });
-      hide("step-names"); show("step-links"); scrollTo(0, 0);
+        hide("step-names"); show("step-links"); scrollTo(0, 0);
+      }).catch(function () {
+        err.textContent = "Deu ruim na criptografia. Abre o site pelo link https (GitHub Pages), não pelo arquivo.";
+      }).then(function () { btn.disabled = false; btn.textContent = "🎲 Sortear"; });
     });
 
     $("redo").addEventListener("click", function () {
